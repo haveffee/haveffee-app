@@ -1,6 +1,7 @@
 {
   "$schema": "../reminders/node_modules/wrangler/config-schema.json",
   "name": "hvf-app",
+  "account_id": "7e3b408d445a54f781981b3513dbe3c5",
   "main": "worker.mjs",
   "compatibility_date": "2026-10-25",
   "workers_dev": true,
