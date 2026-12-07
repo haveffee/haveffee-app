@@ -1,0 +1,57 @@
+name: Validate HVF application
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hvf-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install reminder cryptography
+        run: npm exec --yes --package=pnpm@11.25.0 -- pnpm --dir backend/reminders install --frozen-lockfile --prod --ignore-scripts
+
+      - name: Check JavaScript and regression tests
+        run: |
+          for file in app-config.js assistant-guide.js assistant-core.js assistant-forecast.js assistant-categories.js assistant-backup.js finance-money.js finance-categories.js finance-ledger.js finance-csv.js finance-import.js finance-view.js finance-budgets.js finance-goals.js finance-recurring.js finance-ui.js finance-ui-plan.js finance-analytics.js finance-health.js finance-charts.js finance-report.js finance-calendar.js finance-networth.js finance-rates.js finance-tools.js finance-ui-analytics.js finance-ui-calendar.js finance-ui-networth.js finance-ui-rates.js finance-ui-import.js finance-ui-tools.js assistant-planner.js assistant-weekly.js assistant-navigation.js assistant-motion.js assistant-ui.js assistant-focus.js assistant-limits.js assistant-store.js assistant-extras.js assistant-reminders.js reminders-config.js pwa.js service-worker.js backend/reminders/worker.mjs backend/reminders/scripts/generate-vapid.mjs backend/app/worker.mjs scripts/build-public.mjs; do
+            node --check "$file"
+          done
+          node --test tests/*.test.cjs
+
+      - name: Validate static application
+        run: python generate.py
+
+      - name: Prepare public application files
+        run: node scripts/build-public.mjs
+
+      - name: Upload public build for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: hvf-public-build
+          path: dist
+          if-no-files-found: error
+          retention-days: 7

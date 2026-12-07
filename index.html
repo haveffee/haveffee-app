@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#163f35">
+  <meta name="description" content="HVF — личный финансовый трекер: счета, операции, бюджеты и цели накоплений.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HVF Финансы">
+  <title>HVF — финансовый трекер</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon-v3.png" sizes="180x180" type="image/png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assistant.css?v=6">
+  <link rel="stylesheet" href="./assistant-navigation.css?v=3">
+  <link rel="stylesheet" href="./assistant-finance.css?v=3">
+  <link rel="stylesheet" href="./finance-ui.css?v=2">
+<link rel="stylesheet" href="./finance-ui-insights.css?v=2">
+  <link rel="stylesheet" href="./assistant-planner.css?v=2">
+  <link rel="stylesheet" href="./assistant-reminders.css?v=2">
+  <link rel="stylesheet" href="./assistant-focus.css?v=1">
+  <link rel="stylesheet" href="./assistant-limits.css?v=1">
+  <link rel="stylesheet" href="./assistant-update.css?v=2">
+  <link rel="stylesheet" href="./assistant-guide.css?v=1">
+  <link rel="stylesheet" href="./assistant-motion.css?v=2">
+  <link rel="stylesheet" href="./assistant-onboarding.css?v=1">
+  <link rel="stylesheet" href="./assistant-mobile.css?v=3">
+  <link rel="stylesheet" href="./finance-brand.css?v=1">
+  <script defer src="./app-config.js?v=1"></script>
+  <script defer src="./firebase-config.js"></script>
+  <script defer src="./assistant-core.js?v=4"></script>
+  <script defer src="./assistant-forecast.js?v=1"></script>
+  <script defer src="./assistant-planner.js?v=2"></script>
+  <script defer src="./assistant-weekly.js?v=1"></script>
+  <script defer src="./assistant-categories.js?v=2"></script>
+  <script defer src="./assistant-store.js?v=4"></script>
+  <script defer src="./assistant-backup.js?v=4"></script>
+  <script defer src="./finance-money.js?v=2"></script>
+  <script defer src="./finance-categories.js?v=1"></script>
+  <script defer src="./finance-ledger.js?v=1"></script>
+  <script defer src="./finance-csv.js?v=1"></script>
+<script defer src="./finance-import.js?v=1"></script>
+  <script defer src="./finance-view.js?v=1"></script>
+  <script defer src="./finance-budgets.js?v=1"></script>
+  <script defer src="./finance-goals.js?v=1"></script>
+  <script defer src="./finance-recurring.js?v=1"></script>
+<script defer src="./finance-analytics.js?v=2"></script>
+<script defer src="./finance-health.js?v=1"></script>
+<script defer src="./finance-charts.js?v=1"></script>
+<script defer src="./finance-report.js?v=1"></script>
+<script defer src="./finance-calendar.js?v=2"></script>
+<script defer src="./finance-networth.js?v=1"></script>
+<script defer src="./finance-rates.js?v=1"></script>
+<script defer src="./finance-tools.js?v=2"></script>
+  <script defer src="./finance-ui.js?v=6"></script>
+  <script defer src="./finance-ui-plan.js?v=1"></script>
+<script defer src="./finance-ui-analytics.js?v=2"></script>
+<script defer src="./finance-ui-calendar.js?v=1"></script>
+<script defer src="./finance-ui-networth.js?v=1"></script>
+<script defer src="./finance-ui-rates.js?v=1"></script>
+<script defer src="./finance-ui-import.js?v=1"></script>
+<script defer src="./finance-ui-tools.js?v=2"></script>
+  <script defer src="./assistant-extras.js?v=3"></script>
+  <script defer src="./pwa.js?v=3"></script>
+  <script defer src="./reminders-config.js"></script>
+  <script defer src="./assistant-reminders.js?v=4"></script>
+  <script defer src="./assistant-focus.js?v=1"></script>
+  <script defer src="./assistant-limits.js?v=2"></script>
+  <script defer src="./assistant-navigation.js?v=4"></script>
+  <script defer src="./assistant-motion.js?v=2"></script>
+  <script defer src="./assistant-guide.js?v=3"></script>
+  <script defer src="./assistant-ui.js?v=18"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <aside class="sidebar">
+    <a class="brand" href="#accounts" aria-label="HVF, финансовый обзор"><img src="./favicon.svg" width="44" height="44" alt=""><span>HVF<span class="brand-sub">финансы и планы</span></span></a>
+    <div class="sidebar-label">ФИНАНСЫ</div>
+    <nav class="nav" aria-label="Основные разделы трекера">
+      <a href="#accounts" data-view="accounts"><span data-icon="wallet"></span><span>Счета</span></a>
+      <a href="#transactions" data-view="transactions"><span data-icon="repeat"></span><span>Операции</span></a>
+      <a href="#budgets" data-view="budgets"><span data-icon="target"></span><span>Бюджет</span></a>
+      <a href="#analytics" data-view="analytics"><span data-icon="chart"></span><span>Аналитика</span></a>
+      <details class="nav-more" id="navMore">
+        <summary aria-label="Ещё разделы"><span data-icon="more"></span><span>Ещё</span></summary>
+        <div class="nav-more-menu" aria-label="Дополнительные разделы">
+          <p class="nav-menu-label">ФИНАНСЫ</p>
+          <a href="#savings" data-view="savings"><span data-icon="target"></span><span>Накопления</span></a>
+          <a href="#recurring" data-view="recurring"><span data-icon="clock"></span><span>Платежи</span></a>
+          <a href="#calendar" data-view="calendar"><span data-icon="calendar"></span><span>Календарь</span></a>
+          <a href="#health" data-view="health"><span data-icon="spark"></span><span>Здоровье</span></a>
+          <a href="#networth" data-view="networth"><span data-icon="wallet"></span><span>Капитал</span></a>
+          <a href="#rates" data-view="rates"><span data-icon="arrow"></span><span>Курсы</span></a>
+          <a href="#import" data-view="import"><span data-icon="download"></span><span>Импорт</span></a>
+          <a href="#tools" data-view="tools"><span data-icon="spark"></span><span>Инструменты</span></a>
+          <p class="nav-menu-label">ПЛАНЫ</p>
+          <a href="#day" data-view="day"><span data-icon="calendar"></span><span>План дня</span></a>
+          <a href="#goals" data-view="goals"><span data-icon="target"></span><span>Цели и проекты</span></a>
+          <a href="#money" data-view="money"><span data-icon="wallet"></span><span>Бюджет-конверты</span></a>
+          <a href="#week" data-view="week"><span data-icon="clock"></span><span>Неделя</span></a>
+          <a href="#settings" data-view="settings"><span data-icon="settings"></span><span>Настройки</span></a>
+        </div>
+      </details>
+    </nav>
+    <div class="sidebar-bottom"><div class="sync-indicator"><i id="syncDot"></i><span id="syncShort">На этом устройстве</span></div><p id="syncDetail">Войди в Google на телефоне и компьютере, чтобы всё было рядом.</p><button id="accountButton" class="button secondary full" type="button">Войти через Google</button><small id="accountEmail"></small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="topbar-title">Твой финансовый трекер</span><div class="topbar-controls"><span class="timezone">Минск · UTC+3</span><label class="month-picker"><span class="sr-only">Выбрать месяц</span><input type="month" id="monthPicker" required></label><a class="avatar" id="syncBadge" href="#settings" aria-label="Настройки и синхронизация"><img src="./favicon.svg" width="32" height="32" alt=""></a></div></header>
+    <main id="main" tabindex="-1"><div id="notificationOffer" hidden></div><div id="content"></div></main>
+  <footer>HVF <span>·</span> Личный финансовый трекер <span>·</span> <a href="./privacy.html">Конфиденциальность</a></footer>
+  </div>
+  <dialog id="editor" aria-labelledby="dialogTitle"><form id="editorForm"><header class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">ЛИЧНЫЙ ПОМОЩНИК</p><h2 id="dialogTitle"></h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Закрыть">×</button></header><div id="dialogFields"></div><p id="formError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="button secondary" id="cancelDialog">Отмена</button><button type="submit" class="button" id="saveDialog">Сохранить</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button id="undoButton" type="button" hidden>Вернуть</button><button id="closeToast" type="button" aria-label="Закрыть уведомление">×</button></div>
+  <noscript>Для работы помощника включи JavaScript в браузере.</noscript>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.wrangler/
+dist/
+.dev.vars
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+.vapid-private-key
+promo/.tools/
+promo/render-info.json
+artifacts/
+promo/

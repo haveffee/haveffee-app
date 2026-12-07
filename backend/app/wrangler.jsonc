@@ -1,0 +1,15 @@
+{
+  "$schema": "../reminders/node_modules/wrangler/config-schema.json",
+  "name": "hvf-app",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-25",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "../../dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/", "/api/*", "/__/auth/*", "/health"]
+  },
+  "vars": {}
+}

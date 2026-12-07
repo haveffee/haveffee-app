@@ -1,0 +1,3 @@
+[submodule "daily-schedule"]
+	path = daily-schedule
+	url = https://github.com/haveffee/daily-schedule.git
